@@ -12,7 +12,7 @@ class ItemRead(BaseModel):
     # Lets Pydantic read values from a SQLAlchemy object
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
+    id: str
     name: str
     description: str | None
     created_at: datetime

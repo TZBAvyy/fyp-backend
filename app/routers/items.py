@@ -9,7 +9,7 @@ from app.schemas import ItemCreate, ItemRead
 router = APIRouter(prefix="/items", tags=["items"])
 
 
-def get_item_or_404(item_id: int, db: Session) -> Item:
+def get_item_or_404(item_id: str, db: Session) -> Item:
     item = db.get(Item, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Item not found")
@@ -22,7 +22,7 @@ def list_items(db: Session = Depends(get_db)):
 
 
 @router.get("/{item_id}", response_model=ItemRead)
-def get_item(item_id: int, db: Session = Depends(get_db)):
+def get_item(item_id: str, db: Session = Depends(get_db)):
     return get_item_or_404(item_id, db)
 
 
@@ -36,7 +36,7 @@ def create_item(data: ItemCreate, db: Session = Depends(get_db)):
 
 
 @router.put("/{item_id}", response_model=ItemRead)
-def update_item(item_id: int, data: ItemCreate, db: Session = Depends(get_db)):
+def update_item(item_id: str, data: ItemCreate, db: Session = Depends(get_db)):
     item = get_item_or_404(item_id, db)
     item.name = data.name
     item.description = data.description
@@ -46,7 +46,7 @@ def update_item(item_id: int, data: ItemCreate, db: Session = Depends(get_db)):
 
 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_item(item_id: int, db: Session = Depends(get_db)):
+def delete_item(item_id: str, db: Session = Depends(get_db)):
     item = get_item_or_404(item_id, db)
     db.delete(item)
     db.commit()

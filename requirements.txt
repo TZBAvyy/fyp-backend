@@ -4,3 +4,18 @@ SQLAlchemy==2.1.10
 PyMySQL[rsa]==1.2.4
 pydantic-settings==2.16.4
 alembic==1.20.1
+
+# pygarment requirements
+numpy==1.26.4
+scipy==1.13.1
+PyYAML==6.0.3
+psutil==7.2.2
+svgwrite==1.4.3
+svgpathtools==1.8.0
+CairoSVG==2.8.2
+matplotlib==3.9.4
+libigl==2.6.3
+cgal==6.0.1.post202410241521
+trimesh==4.12.2
+pyrender==0.1.45
+Pillow==11.3.0
