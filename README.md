@@ -45,10 +45,11 @@ Tests use an in-memory SQLite database, so MySQL does not need to be running.
 app/
   main.py          creates the FastAPI app
   config.py        settings from environment variables / .env
-  database.py      database connection and session
-  models.py        SQLAlchemy models (database tables)
   schemas.py       Pydantic schemas (request and response bodies)
   routers/         API endpoints
+  db/              database files
+    database.py    database connection and session
+    models.py      SQLAlchemy models (database tables)
 alembic/versions/  database migrations
 tests/
 ```

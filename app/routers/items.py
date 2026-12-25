@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.models import Item
+from app.db.database import get_db
+from app.db.models import Item
 from app.schemas import ItemCreate, ItemRead
 
 router = APIRouter(prefix="/items", tags=["items"])
